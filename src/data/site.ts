@@ -1,11 +1,17 @@
 export const profile = {
-  name: "Gabriel Reis Santos",
-  role: "Junior cybersecurity analyst",
   linkedin: "https://www.linkedin.com/in/gabrielreis1712",
   github: "https://github.com/GabrielReisSantos",
   medium: "https://medium.com/@gabrielreissantos",
   hackthebox: "https://profile.hackthebox.com/profile/019cbeff-c958-7184-b047-f0d25cc9dec8",
   scheduling: "https://calendly.com/agendagabrielreis/45min",
+};
+
+// Latest article verified against the Medium RSS feed on 30 November 2026.
+export const latestArticle = {
+  title: "“Ban AI.” “Turn it off.” “AI has gone too far.”",
+  href: "https://medium.com/@gabrielreissantos/ban-ai-turn-it-off-ai-has-gone-too-far-0f2fefeb3bce",
+  publishedAt: "2026-09-26T23:12:35Z",
+  summary: "Looking beyond the tool: least privilege, segmentation, detection, and limiting the impact of a breach.",
 };
 
 // Titles, dates, and summaries reflect the documents themselves.
@@ -27,33 +33,6 @@ export const reports = [
     details: "5 pages · 1 MB",
     pdf: "/reports/report-anz.pdf",
     cover: "/reports/covers/report-anz.png",
-  },
-  {
-    title: "Information risk management",
-    summary: "A Boldi AG case study covering due care, due diligence, and options for managing information risk.",
-    type: "Presentation",
-    year: "2025",
-    details: "7 slides · 300 KB",
-    pdf: "/reports/pitch.pdf",
-    cover: "/reports/covers/pitch.png",
-  },
-  {
-    title: "Information risk assessment",
-    summary: "Security concerns, confidentiality, integrity, and availability, with a comparison of risk assessment methods.",
-    type: "Presentation",
-    year: "2025",
-    details: "8 slides · 245 KB",
-    pdf: "/reports/presentation3.pdf",
-    cover: "/reports/covers/presentation3.png",
-  },
-  {
-    title: "Information security baselines",
-    summary: "A presentation on maintaining an up-to-date security baseline, with recommendations for the Boldi AG case study.",
-    type: "Presentation",
-    year: "2025",
-    details: "8 slides · 202 KB",
-    pdf: "/reports/presentation4.pdf",
-    cover: "/reports/covers/presentation4.png",
   },
 ];
 

@@ -7,7 +7,7 @@ for (const route of routes) assert(exists(route), `Missing route: ${route}`);
 const assets = ['public/cyberlab/topology.html', 'public/images/about-reflection.jpg', 'public/images/extra-dark.jpg', 'public/images/hero-escalator.jpg', 'public/images/hacker-photoshoot-00.jpg', 'public/reports/apt34-report.pdf', 'public/reports/report-anz.pdf', 'public/reports/pitch.pdf', 'public/reports/presentation3.pdf', 'public/reports/presentation4.pdf'];
 for (const asset of assets) assert(exists(asset), `Missing preserved asset: ${asset}`);
 const data = get('src/data/site.ts');
-for (const destination of ['/cyberlab/', '/training/', '/projects/proxmox-cluster-security-lab/', 'GabrielReisSantos/gabrielsmind_enterprise_defense', 'GabrielReisSantos/MyhomeSOClab', '/reports/apt34-report.pdf', '/reports/report-anz.pdf', '/reports/pitch.pdf', '/reports/presentation3.pdf', '/reports/presentation4.pdf']) {
+for (const destination of ['/cyberlab/', '/training/', '/projects/proxmox-cluster-security-lab/', 'GabrielReisSantos/gabrielsmind_enterprise_defense', 'GabrielReisSantos/MyhomeSOClab', '/reports/apt34-report.pdf', '/reports/report-anz.pdf']) {
   assert(data.includes(destination), `Missing project or document destination: ${destination}`);
 }
 for (const credential of ['CCNA', 'CompTIA Security+', 'Security Operations Professional', 'Security Operations Analyst Associate', 'SC-200', 'Fortinet Certified Associate', 'Penetration Testing, Threat Hunting, and Cryptography', 'IBM', 'Dante', 'Zephyr', 'OSCP', 'GIAC GRID', 'dd60fec9-86c5-4de2-b068-2cffd888d92a', 'ec43a042-4822-4e93-82c6-6c4ec3919f97', 'dc3f0610-689b-4715-b0bf-4469ce63ef29', '019cbeff-c958-7184-b047-f0d25cc9dec8']) {

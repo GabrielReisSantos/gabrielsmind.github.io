@@ -3,6 +3,7 @@ const path = Astro.url.pathname;
 const isHome = path === "/";
 const links = [
   { id: "reports", label: "Reports", routes: ["/reports/"] },
+  { id: "articles", label: "Articles", routes: ["/blog/"] },
   { id: "projects", label: "Projects", routes: ["/projects/"] },
   { id: "about", label: "About", routes: ["/about/", "/certifications/"] },
   { id: "contact", label: "Contact", routes: ["/contact/"] },
@@ -12,7 +13,6 @@ const links = [
 <header class="site-header">
   <nav class="container nav-shell" aria-label="Main navigation">
     <a class="brand" href="/" aria-label="GabrielsMind home">
-      <span class="brand-mark" aria-hidden="true">g<span>.</span></span>
       GabrielsMind
     </a>
     <div class="nav-links">
@@ -30,14 +30,12 @@ const links = [
   .site-header { position: sticky; top: 0; z-index: 100; background: rgba(13, 19, 27, 0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
   .nav-shell { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap; }
-  .brand-mark { display: grid; place-content: center; position: relative; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 6px; font-size: 1.5rem; line-height: 1; padding-bottom: 0.3rem; }
-  .brand-mark span { position: absolute; right: 4px; bottom: 5px; color: var(--accent); }
   .nav-links { display: flex; gap: 1.5rem; }
   .nav-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--muted); border-bottom: 2px solid transparent; }
   .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); border-color: var(--accent); }
   @media (max-width: 600px) {
     .nav-shell { flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-block: 0.8rem 0; min-height: auto; }
-    .nav-links { width: 100%; justify-content: space-between; gap: 0.5rem; }
-    .nav-links a { padding-inline: 0.25rem; }
+    .nav-links { width: 100%; justify-content: space-between; gap: 0.25rem; }
+    .nav-links a { padding-inline: 0; font-size: 0.875rem; }
   }
 </style>

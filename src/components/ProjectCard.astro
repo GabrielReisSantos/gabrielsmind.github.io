@@ -7,13 +7,13 @@ interface Props {
   linkLabel?: string;
   label?: string;
   headingLevel?: "h2" | "h3";
-  variant?: "row" | "card";
+  variant?: "row" | "card" | "compact";
 }
 const { title, text, tags = [], href, linkLabel = "Read project", label = "Project", headingLevel = "h3", variant = "row" } = Astro.props;
 const Heading = headingLevel;
 const external = href?.startsWith("http");
 ---
-<article class:list={["project-card", { "project-card-panel": variant === "card" }]}>
+<article class:list={["project-card", { "project-card-panel": variant === "card", "project-card-compact": variant === "compact" }]}>
   <div class="project-heading">
     <span class="project-label">{label}</span>
     <Heading class="project-title">{title}</Heading>
@@ -32,5 +32,8 @@ const external = href?.startsWith("http");
   .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; color: var(--muted); margin-top: 0.65rem; font-size: 0.875rem; }
   .text-link { font-size: 0.9375rem; white-space: nowrap; }
   .project-card-panel { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
-  @media (max-width: 800px) { .project-card { grid-template-columns: 1fr; gap: 0.75rem; } }
+  .project-card-compact { gap: 1.25rem; padding-block: 1.125rem; }
+  .project-card-compact .project-title { font-size: 1.125rem; margin-top: 0.25rem; }
+  .project-card-compact .project-tags { display: none; }
+  @media (max-width: 800px) { .project-card { grid-template-columns: 1fr; gap: 0.75rem; } .project-card-compact { gap: 0.5rem; } }
 </style>

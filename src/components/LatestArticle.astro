@@ -1,0 +1,27 @@
+---
+import { latestArticle, profile } from "../data/site";
+const published = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Amsterdam",
+}).format(new Date(latestArticle.publishedAt));
+---
+<article class="latest-article">
+  <div>
+    <p class="eyebrow">Latest on Medium</p>
+    <h2 id="articles-title"><a href={latestArticle.href} target="_blank" rel="noopener noreferrer">{latestArticle.title}</a></h2>
+    <p class="muted">{latestArticle.summary}</p>
+  </div>
+  <div class="article-actions">
+    <time datetime={latestArticle.publishedAt}>{published}</time>
+    <a class="button primary" href={latestArticle.href} target="_blank" rel="noopener noreferrer">Read article on Medium</a>
+    <a class="text-link" href={profile.medium} target="_blank" rel="noopener noreferrer">All articles</a>
+  </div>
+</article>
+<style>
+  .latest-article { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding: 2rem; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .eyebrow { margin-bottom: 0.75rem; }
+  h2 { margin: 0 0 1rem; max-width: 30ch; font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.3; }
+  .muted { max-width: 65ch; margin: 0; }
+  .article-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  time { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.5rem; }
+  @media (max-width: 800px) { .latest-article { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; } }
+</style>

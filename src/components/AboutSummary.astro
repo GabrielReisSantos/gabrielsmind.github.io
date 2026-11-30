@@ -5,8 +5,7 @@ import ParticipationVideo from "./ParticipationVideo.astro";
 <div class="about-grid">
   <div>
     <p class="eyebrow">About</p>
-    <h2>{profile.name}</h2>
-    <p class="role">{profile.role}</p>
+    <h2>Security operations & research</h2>
     <p class="muted">Focused on security operations, detection, and incident investigation. This site collects lab documentation, research reports, and notes from practical work.</p>
     <div class="profile-links" aria-label="Public profiles">
       <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -18,7 +17,7 @@ import ParticipationVideo from "./ParticipationVideo.astro";
   <div class="credentials">
     <h3>Completed certifications</h3>
     <ul>
-      {certifications.slice(0, 3).map((cert) => <li><span>{cert.title}</span><span class="muted">{cert.issuer}</span></li>)}
+      {certifications.slice(0, 4).map((cert) => <li><span>{cert.title}</span><span class="muted">{cert.issuer}</span></li>)}
     </ul>
     <a class="text-link" href="/certifications/">Credential details & learning plans</a>
   </div>
@@ -27,7 +26,6 @@ import ParticipationVideo from "./ParticipationVideo.astro";
 <style>
   .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; }
   h2 { margin: 0 0 0.5rem; }
-  .role { margin-bottom: 1.25rem; color: var(--accent); }
   .profile-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .profile-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
   .credentials { border-left: 1px solid var(--border); padding-left: 2rem; }

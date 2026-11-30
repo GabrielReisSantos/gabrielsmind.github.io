@@ -1,9 +1,9 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
 import { projects } from "../data/site";
-interface Props { headingLevel?: "h2" | "h3"; }
-const { headingLevel = "h3" } = Astro.props;
+interface Props { headingLevel?: "h2" | "h3"; compact?: boolean; }
+const { headingLevel = "h3", compact = false } = Astro.props;
 ---
 <div class="project-list">
-  {projects.map((project) => <ProjectCard {...project} headingLevel={headingLevel} />)}
+  {projects.map((project) => <ProjectCard {...project} headingLevel={headingLevel} variant={compact ? "compact" : "row"} />)}
 </div>
