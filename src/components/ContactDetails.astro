@@ -1,5 +1,11 @@
 ---
 import { profile } from "../data/site";
+const links = [
+  { name: "LinkedIn", note: "Professional conversations", href: profile.linkedin },
+  { name: "Book a 45-minute call", note: "Choose a time on Calendly", href: profile.scheduling },
+  { name: "GitHub", note: "Source code and projects", href: profile.github },
+  { name: "Medium", note: "Articles and notes", href: profile.medium },
+];
 ---
 <div class="contact-details">
   <div>
@@ -8,37 +14,17 @@ import { profile } from "../data/site";
     <p class="muted">For questions about the work, collaboration, or professional opportunities.</p>
   </div>
   <div class="contact-methods">
-    <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-    <div class="button-row">
-      <button class="button secondary copy-email" type="button" data-email={profile.email} hidden>Copy email</button>
-      <a class="button secondary" href={profile.scheduling} target="_blank" rel="noopener noreferrer">Book a 45-minute call</a>
-      <a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
-    <p class="copy-status" role="status" aria-live="polite"></p>
+    {links.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer"><strong>{link.name}</strong><span>{link.note}</span></a>)}
   </div>
 </div>
-<script>
-  document.querySelectorAll<HTMLButtonElement>(".copy-email").forEach((button) => {
-    if (!navigator.clipboard?.writeText) return;
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      const status = button.closest(".contact-methods")?.querySelector(".copy-status");
-      if (!status) return;
-      try {
-        await navigator.clipboard.writeText(button.dataset.email ?? "");
-        status.textContent = "Email address copied.";
-      } catch {
-        status.textContent = "Could not copy automatically. Select the email address above to copy it.";
-      }
-    });
-  });
-</script>
 <style>
   .contact-details { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
   h2 { margin: 0 0 1rem; }
   .contact-details .muted { max-width: 38ch; margin: 0; }
-  .contact-methods { padding-top: 0.25rem; }
-  .email { display: inline-block; color: var(--accent); font-size: clamp(1.25rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-  .copy-status { min-height: 1.5em; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.875rem; }
+  .contact-methods { display: grid; }
+  .contact-methods a { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem; min-height: 64px; padding-block: 0.75rem; border-bottom: 1px solid var(--border); }
+  .contact-methods a:first-child { border-top: 1px solid var(--border); }
+  .contact-methods strong { color: var(--accent); font-weight: 600; }
+  .contact-methods span { color: var(--muted); font-size: 0.875rem; }
   @media (max-width: 800px) { .contact-details { grid-template-columns: 1fr; gap: 1.5rem; } }
 </style>

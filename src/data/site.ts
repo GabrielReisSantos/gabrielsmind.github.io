@@ -1,7 +1,6 @@
 export const profile = {
   name: "Gabriel Reis Santos",
   role: "Junior cybersecurity analyst",
-  email: "contact@gabrielsmind.io",
   linkedin: "https://www.linkedin.com/in/gabrielreis1712",
   github: "https://github.com/GabrielReisSantos",
   medium: "https://medium.com/@gabrielreissantos",
@@ -60,6 +59,22 @@ export const reports = [
 
 export const projects = [
   {
+    title: "CyberLab — Proxmox Cyber Range",
+    text: "A segmented homelab with OPNsense, Cisco switching, WireGuard access, and an interactive network topology.",
+    tags: ["Proxmox", "OPNsense", "WireGuard"],
+    href: "/cyberlab/",
+    linkLabel: "Explore the lab",
+    label: "Infrastructure",
+  },
+  {
+    title: "Cyber Academy",
+    text: "Browser-based learning paths and simulations covering networking, investigation, and offensive and defensive security.",
+    tags: ["Learning", "Simulation", "Investigation"],
+    href: "/training/",
+    linkLabel: "Open Academy",
+    label: "Interactive training",
+  },
+  {
     title: "Proxmox cluster security lab",
     text: "A segmented lab with OPNsense firewalling, WireGuard administration, and an isolated malware research zone. Includes architecture and access-control notes.",
     tags: ["Proxmox", "OPNsense", "WireGuard"],
@@ -86,28 +101,19 @@ export const projects = [
 ];
 
 export const certifications = [
-  {
-    title: "CCNA",
-    issuer: "Cisco",
-    status: "Completed",
-    year: "2025",
-    summary: "Routing, switching, IP services, security fundamentals, and network troubleshooting.",
-    href: "https://www.credly.com/badges/fabf850f-cc6f-4eb7-b2bd-101328e81314",
-  },
-  {
-    title: "Fortinet Certified Associate in Cybersecurity",
-    issuer: "Fortinet",
-    status: "Completed",
-    year: "2025",
-    summary: "Cybersecurity fundamentals, threat awareness, and security operations concepts.",
-    credentialId: "54213480186S",
-  },
-  {
-    title: "HTB Pro Labs — Dante",
-    issuer: "Hack The Box",
-    status: "Completed",
-    year: "March 2026",
-    summary: "A practical lab covering enumeration, privilege escalation, internal networks, and Active Directory.",
-    credentialId: "HTBCERT-1B9BEB9C29",
-  },
+  { title: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", detail: "2026", href: "https://www.credly.com/badges/fabf850f-cc6f-4eb7-b2bd-101328e81314", linkLabel: "View credential" },
+  { title: "CompTIA Security+", issuer: "CompTIA", href: "https://www.credly.com/badges/dd60fec9-86c5-4de2-b068-2cffd888d92a", linkLabel: "View credential" },
+  { title: "Security Operations Professional", issuer: "Palo Alto Networks", href: "https://www.credly.com/badges/ec43a042-4822-4e93-82c6-6c4ec3919f97", linkLabel: "View credential" },
+  { title: "Microsoft Certified: Security Operations Analyst Associate", issuer: "Microsoft", detail: "SC-200", href: "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/", linkLabel: "About certification" },
+  { title: "Fortinet Certified Associate in Cybersecurity", issuer: "Fortinet", detail: "2025 · ID 54213480186S" },
+  { title: "Penetration Testing, Threat Hunting, and Cryptography", issuer: "IBM", href: "https://www.credly.com/badges/dc3f0610-689b-4715-b0bf-4469ce63ef29", linkLabel: "View credential" },
+];
+export const achievements = [
+  { title: "Zephyr", type: "Pro Lab", platform: "HTB Labs", date: "Mar 2026", status: "Verified" },
+  { title: "Dante", type: "Pro Lab", platform: "HTB Labs", date: "Mar 2026", status: "Verified" },
+];
+export const htbProfile = "https://profile.hackthebox.com/profile/019cbeff-c958-7184-b047-f0d25cc9dec8";
+export const development = [
+  { title: "OSCP", issuer: "OffSec", status: "In progress" },
+  { title: "GIAC GRID", issuer: "GIAC", status: "Planned" },
 ];

@@ -1,24 +1,47 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import CertificationCard from "../../components/CertificationCard.astro";
-import { certifications } from "../../data/site";
+import { certifications as completed, achievements, htbProfile, development } from "../../data/site";
+
 ---
-<BaseLayout title="Certifications & learning | GabrielsMind" description="Completed networking and cybersecurity credentials, practical labs, and current learning plans for Gabriel Reis Santos.">
-  <header class="page-heading">
-    <p class="eyebrow">Background</p>
-    <h1>Certifications & learning</h1>
-    <p class="lead">Completed credentials and practical labs, with learning plans listed separately below.</p>
-  </header>
-  <section aria-labelledby="completed-title">
-    <h2 id="completed-title">Completed certifications & labs</h2>
-    <div class="grid grid-3">{certifications.map((cert) => <CertificationCard {...cert} />)}</div>
-  </section>
-  <section class="section" aria-labelledby="learning-title">
-    <p class="eyebrow">Learning plans</p>
-    <h2 id="learning-title">Training & next steps</h2>
-    <div class="grid grid-2">
-      <div class="card"><h3>OSCP <span class="tag">In progress</span></h3><p class="muted">Offensive security training in enumeration, exploitation, privilege escalation, and reporting.</p></div>
-      <div class="card"><h3>GIAC GRID <span class="tag">Planned</span></h3><p class="muted">A planned direction in industrial control systems and OT security.</p></div>
-    </div>
-  </section>
+<BaseLayout title="Certifications | GabrielsMind" description="Gabriel Reis Santos — certifications in networking, security operations, cloud security and offensive security.">
+  <div class="credentials-page">
+    <header class="credentials-heading"><p class="eyebrow">Gabriel Reis Santos</p><h1>Certifications<span class="mint">.</span></h1><p>Professional credentials and hands-on training.</p></header>
+    <section aria-labelledby="completed-title" class="credentials-section">
+      <div class="credentials-section-head"><h2 id="completed-title">Completed</h2><span>{completed.length} credentials</span></div>
+      <div class="credentials-list">
+        {completed.map(cert => <article class="credential-row"><div class="credential-main"><span class="credential-issuer">{cert.issuer}{cert.detail ? ` · ${cert.detail}` : ""}</span><h3>{cert.title}</h3></div>{cert.href ? <a class="credential-link" href={cert.href} target="_blank" rel="noopener noreferrer">{cert.linkLabel}</a> : <span class="credential-unlinked">Completed</span>}</article>)}
+      </div>
+    </section>
+    <section aria-labelledby="achievements-title" class="credentials-section achievements-section">
+      <div class="credentials-section-head"><h2 id="achievements-title">Hack The Box achievements</h2><a class="credentials-profile" href={htbProfile} target="_blank" rel="noopener noreferrer">View HTB profile</a></div>
+      <div class="credentials-list">
+        {achievements.map(item => <article class="credential-row"><div class="credential-main"><span class="credential-issuer">{item.platform} · {item.type}</span><h3>{item.title}</h3></div><div class="credential-achievement"><span>{item.date} · {item.status}</span><a class="credential-link" href={htbProfile} target="_blank" rel="noopener noreferrer">Profile</a></div></article>)}
+      </div>
+    </section>
+    <section aria-labelledby="development-title" class="credentials-section development-section">
+      <div class="credentials-section-head"><h2 id="development-title">Training &amp; ongoing study</h2></div>
+      <div class="credentials-list">
+        {development.map(item => <article class="credential-row"><div class="credential-main"><span class="credential-issuer">{item.issuer}</span><h3>{item.title}</h3></div><span class="credential-unlinked">{item.status}</span></article>)}
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+<style>
+.credentials-page{padding-top:56px;padding-bottom:64px;max-width:1050px}
+.credentials-heading{margin-bottom:48px;max-width:720px}
+.credentials-heading h1{font-size:clamp(3.3rem,7vw,6.2rem);margin:0 0 23px;letter-spacing:-.075em}
+.credentials-heading>p:last-child{color:#b8cbd5;font-size:18px;line-height:1.6}
+.credentials-section{margin-top:35px}
+.credentials-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:16px}
+.credentials-section-head h2{font-size:23px;letter-spacing:-.045em;margin:0;font-weight:650}
+.credentials-section-head>span{font-size:0.875rem;color:#829ba8}
+.credential-row{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid #2c4350}
+.credential-row:first-child{border-top:1px solid #2c4350}
+.credential-issuer{font-size:0.875rem;color:#8aa4b2;letter-spacing:.025em}
+.credential-main h3{font-size:clamp(19px,2vw,25px);font-weight:600;line-height:1.3;letter-spacing:-.035em;color:#eef6f9;margin:7px 0 0}
+.credential-link{color:var(--accent);font-size:0.9375rem;font-weight:650;white-space:nowrap;display:inline-flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.credential-link:hover{border-bottom-color:var(--accent)}
+.credential-unlinked{font-size:0.875rem;color:#9ab0bc;white-space:nowrap}
+.development-section{margin-top:80px}.achievements-section{margin-top:85px}.credentials-profile{color:var(--accent);font-size:0.9375rem}.credential-achievement{display:flex;align-items:center;gap:25px}.credential-achievement>span{color:#a6bcc6;font-size:0.875rem;white-space:nowrap}
+@media(max-width:680px){.credentials-page{padding-top:40px;padding-bottom:48px}.credentials-heading{margin-bottom:36px}.credentials-heading>p:last-child{font-size:16px}.credential-row{grid-template-columns:1fr;gap:9px;padding:22px 0}.credential-link{width:fit-content}.development-section{margin-top:70px}.achievements-section{margin-top:65px}.credential-achievement{align-items:flex-start;gap:15px;flex-wrap:wrap}}
+</style>

@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 
 const {
   frontmatter = {},
+  fullWidth = false,
   title = frontmatter.title ?? "GabrielsMind",
   description = frontmatter.description ?? "Security labs, research, and investigation notes.",
 } = Astro.props;
@@ -29,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <main id="main-content" class:list={["container", { prose: !!Astro.props.frontmatter }]} tabindex="-1">
+    <main id="main-content" class:list={[{ container: !fullWidth, prose: !!frontmatter.title }]} tabindex="-1">
       <slot />
     </main>
     <Footer />
