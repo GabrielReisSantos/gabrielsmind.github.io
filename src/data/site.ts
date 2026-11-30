@@ -1,4 +1,6 @@
 export const profile = {
+  name: "Gabriel Reis Santos",
+  role: "Junior cybersecurity analyst",
   linkedin: "https://www.linkedin.com/in/gabrielreis1712",
   github: "https://github.com/GabrielReisSantos",
   medium: "https://medium.com/@gabrielreissantos",

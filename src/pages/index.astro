@@ -40,16 +40,8 @@ import { profile, reports } from "../data/site";
   </section>
 
   <div class="container">
-    <section id="reports" class="section reports-section" aria-labelledby="reports-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Reading room</p>
-          <h2 id="reports-title">Reports & investigations</h2>
-          <p class="muted">Threat intelligence and packet capture analysis. Open either report directly.</p>
-        </div>
-        <span class="collection-count">{reports.length} PDF documents</span>
-      </div>
-      <ReportLibrary />
+    <section id="about" class="section" aria-label="About Gabriel Reis Santos">
+      <AboutSummary />
     </section>
 
     <section id="articles" class="section" aria-labelledby="articles-title">
@@ -67,8 +59,16 @@ import { profile, reports } from "../data/site";
       <ProjectList compact />
     </section>
 
-    <section id="about" class="section" aria-label="About GabrielsMind">
-      <AboutSummary />
+    <section id="reports" class="section reports-section" aria-labelledby="reports-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Reading room</p>
+          <h2 id="reports-title">Reports & presentations</h2>
+          <p class="muted">Threat intelligence and packet capture analysis. Open either report directly.</p>
+        </div>
+        <span class="collection-count">{reports.length} PDF documents</span>
+      </div>
+      <ReportLibrary />
     </section>
 
     <section id="contact" class="section" aria-label="Contact details">

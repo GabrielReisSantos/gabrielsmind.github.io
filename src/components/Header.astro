@@ -2,10 +2,10 @@
 const path = Astro.url.pathname;
 const isHome = path === "/";
 const links = [
-  { id: "reports", label: "Reports", routes: ["/reports/"] },
+  { id: "about", label: "About", routes: ["/about/", "/certifications/"] },
   { id: "articles", label: "Articles", routes: ["/blog/"] },
   { id: "projects", label: "Projects", routes: ["/projects/"] },
-  { id: "about", label: "About", routes: ["/about/", "/certifications/"] },
+  { id: "reports", label: "Reports", routes: ["/reports/"] },
   { id: "contact", label: "Contact", routes: ["/contact/"] },
 ];
 ---
