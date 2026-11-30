@@ -6,103 +6,29 @@ interface Props {
   href?: string;
   linkLabel?: string;
   label?: string;
+  headingLevel?: "h2" | "h3";
 }
-
-const {
-  title,
-  text,
-  tags = [],
-  href,
-  linkLabel = "Explore project →",
-  label = "Project",
-} = Astro.props;
+const { title, text, tags = [], href, linkLabel = "Read project", label = "Project", headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+const external = href?.startsWith("http");
 ---
-
 <article class="project-card">
-  <p class="project-label">{label}</p>
-  <h3>{title}</h3>
-  <p class="project-text">{text}</p>
-
-  {tags.length > 0 && (
-    <div class="project-tags">
-      {tags.map((tag) => (
-        <span>{tag}</span>
-      ))}
-    </div>
-  )}
-
-  {href && (
-    <a
-      class="project-link"
-      href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-    >
-      {linkLabel}
-    </a>
-  )}
+  <div class="project-heading">
+    <span class="project-label">{label}</span>
+    <Heading class="project-title">{title}</Heading>
+  </div>
+  <div class="project-description">
+    <p>{text}</p>
+    {tags.length > 0 && <div class="project-tags">{tags.map((tag) => <span>{tag}</span>)}</div>}
+  </div>
+  {href && <a class="text-link" href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} aria-label={`${linkLabel}: ${title}${external ? " (opens in a new tab)" : ""}`}>{linkLabel}</a>}
 </article>
-
 <style>
-  .project-card {
-    border-radius: 26px;
-    padding: 1.65rem;
-    background: linear-gradient(180deg, rgba(13, 20, 40, 0.76), rgba(9, 16, 32, 0.9));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project-label {
-    margin: 0 0 0.8rem;
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .project-card h3 {
-    margin: 0 0 0.95rem;
-    font-size: 1.95rem;
-    line-height: 1.05;
-  }
-
-  .project-text {
-    margin: 0 0 1.3rem;
-    color: var(--muted);
-    line-height: 1.7;
-    flex-grow: 1;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-bottom: 1.4rem;
-  }
-
-  .project-tags span {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.52rem 0.88rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .project-link:hover {
-    color: var(--accent);
-  }
+  .project-card { display: grid; grid-template-columns: 1fr 1.5fr auto; align-items: start; gap: 2rem; padding-block: 1.75rem; border-top: 1px solid var(--border); }
+  .project-label { font-size: 0.875rem; color: var(--accent); }
+  .project-title { font-size: 1.25rem; margin: 0.4rem 0 0; }
+  p { color: var(--muted); margin: 0; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; color: var(--muted); margin-top: 0.65rem; font-size: 0.875rem; }
+  .text-link { font-size: 0.9375rem; white-space: nowrap; }
+  @media (max-width: 800px) { .project-card { grid-template-columns: 1fr; gap: 0.75rem; } }
 </style>

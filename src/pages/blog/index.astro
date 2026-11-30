@@ -1,14 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { profile } from "../../data/site";
 ---
-
-<BaseLayout title="Blog | GabrielsMind" description="Blog posts and notes from GabrielsMind.">
-  <section class="section">
-    <p class="eyebrow">Blog</p>
-    <h1>Notes, writeups, and lessons learned</h1>
-    <div class="card">
-      <p>This section will hold practical writeups from labs, projects, and technical experiments.</p>
-      <p><a href="/blog/first-post/">Read the first post</a></p>
-    </div>
+<BaseLayout title="Notes & articles | GabrielsMind" description="Development notes and technical articles from Gabriel Reis Santos.">
+  <header class="page-heading">
+    <p class="eyebrow">Writing</p>
+    <h1>Notes & articles</h1>
+    <p class="lead">Technical articles are published on Medium. Research documents and lab notes are collected on this site.</p>
+    <a class="text-link" href={profile.medium} target="_blank" rel="noopener noreferrer">Read articles on Medium</a>
+  </header>
+  <section class="section" aria-labelledby="site-notes-title">
+    <h2 id="site-notes-title">Site notes</h2>
+    <article class="card">
+      <h3><a class="text-link" href="/blog/first-post/">Building GabrielsMind with Astro</a></h3>
+      <p class="muted">A short note on the site’s structure and the choice to keep it static.</p>
+    </article>
   </section>
 </BaseLayout>

@@ -1,0 +1,44 @@
+---
+import { profile } from "../data/site";
+---
+<div class="contact-details">
+  <div>
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="muted">For questions about the work, collaboration, or professional opportunities.</p>
+  </div>
+  <div class="contact-methods">
+    <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <div class="button-row">
+      <button class="button secondary copy-email" type="button" data-email={profile.email} hidden>Copy email</button>
+      <a class="button secondary" href={profile.scheduling} target="_blank" rel="noopener noreferrer">Book a 45-minute call</a>
+      <a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p class="copy-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-email").forEach((button) => {
+    if (!navigator.clipboard?.writeText) return;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const status = button.closest(".contact-methods")?.querySelector(".copy-status");
+      if (!status) return;
+      try {
+        await navigator.clipboard.writeText(button.dataset.email ?? "");
+        status.textContent = "Email address copied.";
+      } catch {
+        status.textContent = "Could not copy automatically. Select the email address above to copy it.";
+      }
+    });
+  });
+</script>
+<style>
+  .contact-details { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+  h2 { margin: 0 0 1rem; }
+  .contact-details .muted { max-width: 38ch; margin: 0; }
+  .contact-methods { padding-top: 0.25rem; }
+  .email { display: inline-block; color: var(--accent); font-size: clamp(1.25rem, 2.6vw, 1.875rem); letter-spacing: -0.025em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+  .copy-status { min-height: 1.5em; margin: 0.75rem 0 0; color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 800px) { .contact-details { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>

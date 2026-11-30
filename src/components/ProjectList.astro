@@ -1,0 +1,9 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { projects } from "../data/site";
+interface Props { headingLevel?: "h2" | "h3"; }
+const { headingLevel = "h3" } = Astro.props;
+---
+<div class="project-list">
+  {projects.map((project) => <ProjectCard {...project} headingLevel={headingLevel} />)}
+</div>

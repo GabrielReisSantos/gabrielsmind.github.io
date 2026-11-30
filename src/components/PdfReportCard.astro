@@ -6,137 +6,43 @@ interface Props {
   cover: string;
   type?: string;
   year?: string;
-  tags?: string[];
+  details?: string;
+  headingLevel?: "h2" | "h3";
 }
-
-const {
-  title,
-  summary,
-  pdf,
-  cover,
-  type = "Report",
-  year,
-  tags = [],
-} = Astro.props;
+const { title, summary, pdf, cover, type = "Report", year, details, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
 ---
 
 <article class="pdf-card">
-  <a class="pdf-cover-link" href={pdf} target="_blank" rel="noopener noreferrer">
-    <img class="pdf-cover" src={cover} alt={`${title} cover`} />
-  </a>
-
+  <img class="pdf-cover" src={cover} alt="" width="112" height="144" loading="lazy" decoding="async" />
   <div class="pdf-body">
-    <div class="pdf-meta">
-      <span class="pdf-type">{type}</span>
-      {year && <span class="pdf-year">{year}</span>}
-    </div>
-
-    <h3>{title}</h3>
-    <p>{summary}</p>
-
-    {tags.length > 0 && (
-      <div class="tag-row">
-        {tags.map((tag) => (
-          <span class="tag">{tag}</span>
-        ))}
+    <p class="pdf-meta"><span>{type}</span>{year && <span>{year}</span>}</p>
+    <Heading class="report-title"><a href={pdf} target="_blank" rel="noopener noreferrer" aria-label={`${title} (PDF, opens in a new tab)`}>{title}</a></Heading>
+    <p class="summary">{summary}</p>
+    <div class="pdf-bottom">
+      <span class="file-details">PDF{details && ` · ${details}`}</span>
+      <div class="pdf-actions">
+        <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} (PDF, opens in a new tab)`}>Open PDF</a>
+        <a href={pdf} download aria-label={`Download ${title} (PDF)`}>Download</a>
       </div>
-    )}
-
-    <div class="pdf-actions">
-      <a class="button primary" href={pdf} target="_blank" rel="noopener noreferrer">
-        Open PDF
-      </a>
-      <a class="button secondary" href={pdf} download>
-        Download
-      </a>
     </div>
   </div>
 </article>
 
 <style>
-  .pdf-card {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.25rem;
-    align-items: stretch;
-    padding: 1.25rem;
-    border-radius: 24px;
-    background: linear-gradient(180deg, rgba(20, 28, 52, 0.86), rgba(11, 18, 36, 0.96));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-  }
-
-  .pdf-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(94, 234, 212, 0.24);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-  }
-
-  .pdf-cover-link {
-    display: block;
-  }
-
-  .pdf-cover {
-    width: 100%;
-    aspect-ratio: 3 / 4.1;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .pdf-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-
-  .pdf-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .pdf-type {
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .pdf-year {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 1.35rem;
-    line-height: 1.15;
-  }
-
-  p {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .pdf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: auto;
-  }
-
-  @media (max-width: 820px) {
-    .pdf-card {
-      grid-template-columns: 1fr;
-    }
-
-    .pdf-cover {
-      max-width: 260px;
-    }
+  .pdf-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
+  .pdf-cover { width: 112px; height: 144px; object-fit: contain; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+  .pdf-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 0.35rem; font-size: 0.875rem; color: var(--muted); }
+  .pdf-meta span:first-child { color: var(--accent); }
+  .report-title { margin: 0 0 0.45rem; font-size: 1.25rem; }
+  .summary { max-width: 70ch; margin: 0; color: var(--muted); }
+  .pdf-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .file-details { color: var(--muted); font-size: 0.875rem; }
+  .pdf-actions { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .pdf-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 600px) {
+    .pdf-card { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; gap: 1rem; }
+    .pdf-cover { display: none; }
+    .pdf-bottom { align-items: flex-start; flex-direction: column; }
   }
 </style>

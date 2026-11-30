@@ -4,9 +4,11 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 const {
-  title = "GabrielsMind",
-  description = "Cybersecurity portfolio and blog",
+  frontmatter = {},
+  title = frontmatter.title ?? "GabrielsMind",
+  description = frontmatter.description ?? "Security labs, research, and investigation notes.",
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
@@ -16,10 +18,18 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0d131b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <main class="container">
+    <main id="main-content" class:list={["container", { prose: !!Astro.props.frontmatter }]} tabindex="-1">
       <slot />
     </main>
     <Footer />

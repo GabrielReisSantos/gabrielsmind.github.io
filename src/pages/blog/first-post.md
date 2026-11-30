@@ -1,20 +1,15 @@
 ---
 layout: ../../layouts/BaseLayout.astro
-title: "Why I rebuilt GabrielsMind from scratch"
-description: "A clean restart for a faster, leaner, more focused portfolio."
+title: "Building GabrielsMind with Astro"
+description: "A note on the static site structure used for GabrielsMind’s reports and lab documentation."
 ---
 
-# Why I rebuilt GabrielsMind from scratch
+# Building GabrielsMind with Astro
 
-The old site did the job badly.
+GabrielsMind uses Astro to publish lab documentation, research reports, and technical notes as a static website.
 
-It carried old structure, unnecessary weight, and too much friction for a portfolio that should be simple, fast, and clear.
+Reports link directly to PDF files. Project documentation is written in Markdown, and shared components keep the navigation and document listings consistent across pages.
 
-So I rebuilt it with a cleaner stack and a sharper purpose:
+The structure keeps hosting and maintenance straightforward while making the material accessible without an account or a series of intermediary pages.
 
-- show real projects
-- publish useful writeups
-- keep the site fast
-- reduce cost and maintenance
-
-This version is the foundation, not the final form.
+[Browse the reports](/#reports) or [explore the lab notes](/#projects).

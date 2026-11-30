@@ -1,3 +1,8 @@
+---
+title: "Proxmox cluster security lab"
+description: "Architecture notes for a segmented Proxmox lab with OPNsense firewalling, WireGuard administrative access, and isolated research zones."
+---
+
 # Proxmox cluster overview
 
 ## Disclosure and acknowledgment
